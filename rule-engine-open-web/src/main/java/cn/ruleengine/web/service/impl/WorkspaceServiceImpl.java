@@ -91,7 +91,7 @@ public class WorkspaceServiceImpl implements WorkspaceService {
      */
     @Override
     public PageResult<ListWorkspaceResponse> list(PageRequest<ListWorkspaceRequest> pageRequest) {
-        UserData userData = Context.getCurrentUser();
+        UserData userData = Context.getUser();
         Boolean isAdmin = userData.getIsAdmin();
         ListWorkspaceRequest query = pageRequest.getQuery();
         PageBase page = pageRequest.getPage();
@@ -186,7 +186,7 @@ public class WorkspaceServiceImpl implements WorkspaceService {
      */
     @Override
     public Workspace currentWorkspace() {
-        UserData userData = Context.getCurrentUser();
+        UserData userData = Context.getUser();
         RBucket<Workspace> bucket = this.redissonClient.getBucket(CURRENT_WORKSPACE + userData.getId());
         Workspace workspace = bucket.get();
         if (workspace == null) {
@@ -212,7 +212,7 @@ public class WorkspaceServiceImpl implements WorkspaceService {
      */
     @Override
     public CurrentWorkspaceInfoResponse currentWorkspaceInfo() {
-        UserData userData = Context.getCurrentUser();
+        UserData userData = Context.getUser();
         Workspace workspace = this.currentWorkspace();
         CurrentWorkspaceInfoResponse workspaceInfoResponse = new CurrentWorkspaceInfoResponse();
         workspaceInfoResponse.setId(workspace.getId());
@@ -259,7 +259,7 @@ public class WorkspaceServiceImpl implements WorkspaceService {
         if (engineWorkspace == null) {
             throw new ApiException(ErrorCodeEnum.RULE9999404.getCode(), "找不到此工作空间：" + id);
         }
-        UserData userData = Context.getCurrentUser();
+        UserData userData = Context.getUser();
         boolean isWorkspaceAdministrator = true;
         if (!userData.getIsAdmin()) {
             // 如果不是超级管理员，查看是否有此工作空间的工作空间权限

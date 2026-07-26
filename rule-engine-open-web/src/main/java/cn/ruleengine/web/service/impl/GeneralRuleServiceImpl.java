@@ -93,7 +93,7 @@ public class GeneralRuleServiceImpl implements GeneralRuleService {
     public PageResult<ListGeneralRuleResponse> list(PageRequest<ListGeneralRuleRequest> pageRequest) {
         List<PageRequest.OrderBy> orders = pageRequest.getOrders();
         PageBase page = pageRequest.getPage();
-        Workspace workspace = Context.getCurrentWorkspace();
+        Workspace workspace = Context.getWorkspace();
 
         QueryWrapper<RuleEngineGeneralRule> wrapper = new QueryWrapper<>();
         wrapper.lambda().eq(RuleEngineGeneralRule::getWorkspaceId, workspace.getId());
@@ -144,7 +144,7 @@ public class GeneralRuleServiceImpl implements GeneralRuleService {
      */
     @Override
     public Boolean ruleCodeIsExists(String code) {
-        Workspace workspace = Context.getCurrentWorkspace();
+        Workspace workspace = Context.getWorkspace();
         return this.ruleEngineGeneralRuleManager.lambdaQuery()
                 .eq(RuleEngineGeneralRule::getWorkspaceId, workspace.getId())
                 .eq(RuleEngineGeneralRule::getCode, code)
@@ -187,7 +187,7 @@ public class GeneralRuleServiceImpl implements GeneralRuleService {
         // 删除规则
         this.ruleEngineGeneralRuleManager.removeById(id);
         // 记录日志
-        UserData currentUser = Context.getCurrentUser();
+        UserData currentUser = Context.getUser();
         this.operationRecordService.save(String.format("%s <a>删除</a> 了一个普通规则 <a>%s(%s)</a>",
                 currentUser.getUsername(),
                 ruleEngineGeneralRule.getName(),
@@ -284,7 +284,7 @@ public class GeneralRuleServiceImpl implements GeneralRuleService {
         rulePublish.setValueType(action.getValueType());
         this.ruleEngineGeneralRulePublishManager.save(rulePublish);
         // 记录日志
-        UserData currentUser = Context.getCurrentUser();
+        UserData currentUser = Context.getUser();
         this.operationRecordService.save(String.format("%s <a>生成</a> 了一个测试版本普通规则 <a>%s(%s)</a>，版本号：<a>%s</a>",
                 currentUser.getUsername(),
                 ruleEngineGeneralRule.getName(),
@@ -345,7 +345,7 @@ public class GeneralRuleServiceImpl implements GeneralRuleService {
         ruleMessageBody.setWorkspaceCode(ruleEngineGeneralRule.getWorkspaceCode());
         this.eventPublisher.publishEvent(new GeneralRuleEvent(ruleMessageBody));
         // 记录日志
-        UserData currentUser = Context.getCurrentUser();
+        UserData currentUser = Context.getUser();
         this.operationRecordService.save(String.format("%s <a>发布</a> 了一个线上版本普通规则 <a>%s(%s)</a>，版本号：<a>%s</a>",
                 currentUser.getUsername(),
                 ruleEngineGeneralRule.getName(),
@@ -458,7 +458,7 @@ public class GeneralRuleServiceImpl implements GeneralRuleService {
         ruleEngineGeneralRule.setStatus(DataStatus.DEV.getStatus());
         this.ruleEngineGeneralRuleManager.updateById(ruleEngineGeneralRule);
         // 记录日志
-        UserData currentUser = Context.getCurrentUser();
+        UserData currentUser = Context.getUser();
         this.operationRecordService.save(String.format("%s <a>更新</a> 了普通规则 <a>%s(%s)</a> 基本信息",
                 currentUser.getUsername(),
                 ruleEngineGeneralRule.getName(),
@@ -481,8 +481,8 @@ public class GeneralRuleServiceImpl implements GeneralRuleService {
         if (this.ruleCodeIsExists(ruleDefinition.getCode())) {
             throw new ApiException("规则Code：{}已经存在", ruleDefinition.getCode());
         }
-        Workspace workspace = Context.getCurrentWorkspace();
-        UserData userData = Context.getCurrentUser();
+        Workspace workspace = Context.getWorkspace();
+        UserData userData = Context.getUser();
         ruleEngineGeneralRule.setCreateUserId(userData.getId());
         ruleEngineGeneralRule.setWorkspaceId(workspace.getId());
         ruleEngineGeneralRule.setWorkspaceCode(workspace.getCode());
@@ -503,7 +503,7 @@ public class GeneralRuleServiceImpl implements GeneralRuleService {
         ruleEngineGeneralRule.setStatus(DataStatus.DEV.getStatus());
         this.ruleEngineGeneralRuleManager.save(ruleEngineGeneralRule);
         // 记录日志
-        UserData currentUser = Context.getCurrentUser();
+        UserData currentUser = Context.getUser();
         this.operationRecordService.save(String.format("%s <a>创建</a> 了一个普通规则 <a>%s(%s)</a>",
                 currentUser.getUsername(),
                 ruleEngineGeneralRule.getName(), ruleEngineGeneralRule.getCode()),
@@ -662,7 +662,7 @@ public class GeneralRuleServiceImpl implements GeneralRuleService {
         PageBase page = publishListRequest.getPage();
         List<PageRequest.OrderBy> orders = publishListRequest.getOrders();
         PublishListRequest query = publishListRequest.getQuery();
-        Workspace workspace = Context.getCurrentWorkspace();
+        Workspace workspace = Context.getWorkspace();
         return PageUtils.page(ruleEngineGeneralRulePublishManager, page, () -> {
             QueryWrapper<RuleEngineGeneralRulePublish> wrapper = new QueryWrapper<>();
             LambdaQueryWrapper<RuleEngineGeneralRulePublish> lambdaQueryWrapper = wrapper.lambda().eq(RuleEngineGeneralRulePublish::getWorkspaceId, workspace.getId());

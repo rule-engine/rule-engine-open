@@ -49,7 +49,7 @@ public class WorkspaceInterceptor extends HandlerInterceptorAdapter {
 
     @Override
     public boolean preHandle(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull Object handler) {
-        UserData currentUser = Context.getCurrentUser();
+        UserData currentUser = Context.getUser();
         if (currentUser == null) {
             return true;
         }
@@ -62,7 +62,7 @@ public class WorkspaceInterceptor extends HandlerInterceptorAdapter {
         } else {
             log.info("当前工作空间：" + workspace);
         }
-        Context.setCurrentWorkspace(workspace);
+        Context.setWorkspace(workspace);
         return true;
     }
 

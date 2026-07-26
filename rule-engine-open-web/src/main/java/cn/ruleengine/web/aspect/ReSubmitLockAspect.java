@@ -62,7 +62,7 @@ public class ReSubmitLockAspect {
         long time = lock.timeOut();
         //锁前缀加当前登录用户加被执行的类名加方法名
         String className = joinPoint.getTarget().getClass().getName();
-        UserData userData = Context.getCurrentUser();
+        UserData userData = Context.getUser();
         //生成lock key
         StringBuilder builder = new StringBuilder();
         builder.append(RESUBMIT_LOCK_KEY_PRE)

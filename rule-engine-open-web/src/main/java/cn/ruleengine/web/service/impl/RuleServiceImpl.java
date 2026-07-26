@@ -77,7 +77,7 @@ public class RuleServiceImpl implements RuleService {
             ruleEngineRule.setActionValue(action.getValue());
         }
         if (ruleBody.getId() == null) {
-            UserData user = Context.getCurrentUser();
+            UserData user = Context.getUser();
             ruleEngineRule.setCreateUserId(user.getId());
             ruleEngineRule.setCreateUserName(user.getUsername());
         }

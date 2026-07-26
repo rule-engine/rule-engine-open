@@ -74,9 +74,9 @@ public class ConditionServiceImpl implements ConditionService {
      */
     @Override
     public Integer save(AddConditionRequest addConditionRequest) {
-        Workspace workspace = Context.getCurrentWorkspace();
+        Workspace workspace = Context.getWorkspace();
         RuleEngineCondition condition = new RuleEngineCondition();
-        UserData userData = Context.getCurrentUser();
+        UserData userData = Context.getUser();
         condition.setCreateUserId(userData.getId());
         condition.setCreateUserName(userData.getUsername());
         condition.setName(addConditionRequest.getName());
@@ -96,7 +96,7 @@ public class ConditionServiceImpl implements ConditionService {
      */
     @Override
     public Boolean conditionNameIsExists(String name) {
-        Workspace workspace = Context.getCurrentWorkspace();
+        Workspace workspace = Context.getWorkspace();
         return this.ruleEngineConditionManager.lambdaQuery()
                 .eq(RuleEngineCondition::getWorkspaceId, workspace.getId())
                 .eq(RuleEngineCondition::getName, name)
@@ -190,7 +190,7 @@ public class ConditionServiceImpl implements ConditionService {
     public PageResult<ListConditionResponse> list(PageRequest<ListConditionRequest> pageRequest) {
         List<PageRequest.OrderBy> orders = pageRequest.getOrders();
         PageBase page = pageRequest.getPage();
-        Workspace workspace = Context.getCurrentWorkspace();
+        Workspace workspace = Context.getWorkspace();
         QueryWrapper<RuleEngineCondition> wrapper = new QueryWrapper<>();
         wrapper.lambda().eq(RuleEngineCondition::getWorkspaceId, workspace.getId());
         // 查询的数据排序

@@ -76,7 +76,7 @@ public class DataPermissionServiceImpl implements DataPermissionService {
         DataType dataPermissionType = dataPermission.dataType();
         Integer dataType = dataPermissionType.getType();
         OperationType operationType = dataPermission.operationType();
-        UserData userData = Context.getCurrentUser();
+        UserData userData = Context.getUser();
         Integer userId = userData.getId();
         return this.doValidDataPermission(id, userId, dataType, dataPermissionType, operationType);
     }
@@ -96,12 +96,12 @@ public class DataPermissionServiceImpl implements DataPermissionService {
             , Integer dataType
             , DataType dataPermissionType
             , OperationType operationType) {
-        UserData userData = Context.getCurrentUser();
+        UserData userData = Context.getUser();
         if (userData.getIsAdmin()) {
             return true;
         }
         // 如果是工作空间管理员
-        if (Context.getCurrentWorkspace().isAdministration()) {
+        if (Context.getWorkspace().isAdministration()) {
             return true;
         }
         return this.doValidDataPermission(dataId, userId, dataType, dataPermissionType, operationType);
@@ -253,7 +253,7 @@ public class DataPermissionServiceImpl implements DataPermissionService {
             return new PageResult<>();
         }
         PageBase page = pageRequest.getPage();
-        Workspace workspace = Context.getCurrentWorkspace();
+        Workspace workspace = Context.getWorkspace();
         Integer workspaceId = workspace.getId();
         // 只需要查询这个空间下普通用户即可，空间管理不需要配置权限
         Integer total = this.ruleEngineUserWorkspaceMapper.totalMember(workspaceId, query.getUsername(), UserType.GENERAL_USER.getType());
@@ -306,7 +306,7 @@ public class DataPermissionServiceImpl implements DataPermissionService {
         if (Stream.of(DataType.values()).map(DataType::getType).noneMatch(a -> Objects.equals(dataType, a))) {
             return false;
         }
-        UserData currentUser = Context.getCurrentUser();
+        UserData currentUser = Context.getUser();
         DataType typeEnum = DataType.getByType(dataType);
         // 验证数据操作权限
         boolean dataPermission = this.doValidDataPermissionSkipManagement(dataId, currentUser.getId(), dataType, typeEnum, OperationType.DATE_DATA_PERMISSION);

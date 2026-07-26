@@ -59,13 +59,13 @@ public class DataPermissionAspect {
      */
     @Around("@annotation(dataPermission)")
     public Object around(ProceedingJoinPoint joinPoint, DataPermission dataPermission) throws Throwable {
-        UserData userData = Context.getCurrentUser();
+        UserData userData = Context.getUser();
         log.debug("开始校验数据权限,用户Id:{},是否为管理员：{}，注解信息：{}", userData.getId(), userData.getIsAdmin(), dataPermission);
         if (userData.getIsAdmin()) {
             return joinPoint.proceed();
         }
         // 如果是工作空间管理员
-        if (Context.getCurrentWorkspace().isAdministration()) {
+        if (Context.getWorkspace().isAdministration()) {
             return joinPoint.proceed();
         }
         //获取参数对象数组

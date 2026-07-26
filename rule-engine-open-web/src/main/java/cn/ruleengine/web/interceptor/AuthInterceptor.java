@@ -38,7 +38,7 @@ public class AuthInterceptor extends HandlerInterceptorAdapter {
      */
     @Override
     public boolean preHandle(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull Object handler) {
-        UserData currentUser = Context.getCurrentUser();
+        UserData currentUser = Context.getUser();
         // 如果无需登录的，此处也跳过
         if (currentUser == null) {
             return true;
@@ -79,7 +79,7 @@ public class AuthInterceptor extends HandlerInterceptorAdapter {
         Auth.Role role = auth.accessibleRole();
         // 如果需要工作空间管理权限
         if (role == Auth.Role.WORKSPACE_ADMINISTRATOR) {
-            return Context.getCurrentWorkspace().isAdministration();
+            return Context.getWorkspace().isAdministration();
         }
         return false;
     }

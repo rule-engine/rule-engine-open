@@ -37,17 +37,45 @@ public class MybatisMetaObjectHandler implements MetaObjectHandler {
     private static final String CREATE_TIME = "createTime";
     private static final String UPDATE_TIME = "updateTime";
 
+    /**
+     * 插入时自动填充
+     *
+     * @param metaObject 元对象
+     */
     @Override
     public void insertFill(MetaObject metaObject) {
-        this.setFieldValByName(DELETED, DeletedEnum.ENABLE.getStatus(), metaObject);
+        if (metaObject.hasGetter(DELETED)) {
+            this.setFieldValByName(DELETED, DeletedEnum.ENABLE.getStatus(), metaObject);
+        }
         Date currentDate = new Date();
-        this.setFieldValByName(CREATE_TIME, currentDate, metaObject);
-        this.setFieldValByName(UPDATE_TIME, currentDate, metaObject);
+        {
+            if (metaObject.hasGetter(CREATE_TIME)) {
+                Object value = metaObject.getValue(CREATE_TIME);
+                if (value == null) {
+                    this.setFieldValByName(CREATE_TIME, currentDate, metaObject);
+                }
+            }
+        }
+        // 如果有这个参数
+        if (metaObject.hasGetter(UPDATE_TIME)) {
+            Object value = metaObject.getValue(UPDATE_TIME);
+            if (value == null) {
+                this.setFieldValByName(UPDATE_TIME, currentDate, metaObject);
+            }
+        }
     }
 
+    /**
+     * 更新时自动填充
+     *
+     * @param metaObject 元对象
+     */
     @Override
     public void updateFill(MetaObject metaObject) {
-        this.setFieldValByName(UPDATE_TIME, new Date(), metaObject);
+        // 如果有这个参数
+        if (metaObject.hasGetter(UPDATE_TIME)) {
+            this.setFieldValByName(UPDATE_TIME, new Date(), metaObject);
+        }
     }
 
 }

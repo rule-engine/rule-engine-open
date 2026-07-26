@@ -54,11 +54,11 @@ public class Context implements ApplicationContextAware {
      *
      * @return UserData
      */
-    public static UserData getCurrentUser() {
+    public static UserData getUser() {
         return Context.USER.get();
     }
 
-    public static void setCurrentUser(UserData userData) {
+    public static void setUser(UserData userData) {
         Context.USER.set(userData);
     }
 
@@ -67,11 +67,11 @@ public class Context implements ApplicationContextAware {
      *
      * @return Workspace
      */
-    public static Workspace getCurrentWorkspace() {
+    public static Workspace getWorkspace() {
         return Context.WORKSPACE.get();
     }
 
-    public static void setCurrentWorkspace(Workspace workspace) {
+    public static void setWorkspace(Workspace workspace) {
         Context.WORKSPACE.set(workspace);
     }
 

@@ -35,7 +35,7 @@ public class WorkplaceServiceImpl implements WorkplaceService {
      */
     @Override
     public HeadInfoResponse headInfo() {
-        Workspace currentWorkspace = Context.getCurrentWorkspace();
+        Workspace currentWorkspace = Context.getWorkspace();
         HeadInfoResponse headInfoResponse = new HeadInfoResponse();
         headInfoResponse.setWorkspaceMemberNumber(this.ruleEngineUserWorkspaceManager.lambdaQuery()
                 .eq(RuleEngineUserWorkspace::getWorkspaceId, currentWorkspace.getId())

@@ -347,7 +347,7 @@ public class DataReferenceServiceImpl implements DataReferenceService {
             if (CollUtil.isNotEmpty(inputParameterCodes)) {
                 List<RuleEngineInputParameter> inputParameterList = this.ruleEngineInputParameterManager.lambdaQuery()
                         // bug
-                        .eq(RuleEngineInputParameter::getWorkspaceId, Context.getCurrentWorkspace().getId())
+                        .eq(RuleEngineInputParameter::getWorkspaceId, Context.getWorkspace().getId())
                         .in(RuleEngineInputParameter::getCode, inputParameterCodes)
                         .list();
                 parameters.addAll(inputParameterList);
@@ -356,7 +356,7 @@ public class DataReferenceServiceImpl implements DataReferenceService {
         if (CollUtil.isNotEmpty(dataInputParameterIds)) {
             List<RuleEngineInputParameter> inputParameterList = this.ruleEngineInputParameterManager.lambdaQuery()
                     // bug
-                    .eq(RuleEngineInputParameter::getWorkspaceId, Context.getCurrentWorkspace().getId())
+                    .eq(RuleEngineInputParameter::getWorkspaceId, Context.getWorkspace().getId())
                     .in(RuleEngineInputParameter::getId, dataInputParameterIds)
                     .list();
             parameters.addAll(inputParameterList);

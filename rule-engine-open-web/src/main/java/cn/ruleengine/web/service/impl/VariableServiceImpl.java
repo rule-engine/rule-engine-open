@@ -84,7 +84,7 @@ public class VariableServiceImpl implements VariableService {
             this.validFormulaParam(expressionProcessor.getInputParameterCodes());
         }
         RuleEngineVariable engineVariable = new RuleEngineVariable();
-        UserData userData = Context.getCurrentUser();
+        UserData userData = Context.getUser();
         engineVariable.setCreateUserId(userData.getId());
         engineVariable.setCreateUserName(userData.getUsername());
         engineVariable.setName(addConditionRequest.getName());
@@ -92,7 +92,7 @@ public class VariableServiceImpl implements VariableService {
         engineVariable.setValueType(addConditionRequest.getValueType());
         engineVariable.setValue(addConditionRequest.getValue());
         engineVariable.setType(addConditionRequest.getType());
-        Workspace workspace = Context.getCurrentWorkspace();
+        Workspace workspace = Context.getWorkspace();
         engineVariable.setWorkspaceId(workspace.getId());
         this.ruleEngineVariableManager.save(engineVariable);
         if (addConditionRequest.getType().equals(VariableType.FUNCTION.getType())) {
@@ -119,7 +119,7 @@ public class VariableServiceImpl implements VariableService {
             return;
         }
         Integer count = this.ruleEngineInputParameterManager.lambdaQuery()
-                .eq(RuleEngineInputParameter::getWorkspaceId, Context.getCurrentWorkspace().getId())
+                .eq(RuleEngineInputParameter::getWorkspaceId, Context.getWorkspace().getId())
                 .in(RuleEngineInputParameter::getCode, inputParameterCodes)
                 .count();
         if (count != inputParameterCodes.size()) {
@@ -136,7 +136,7 @@ public class VariableServiceImpl implements VariableService {
      */
     @Override
     public Boolean varNameIsExists(VerifyVariableNameRequest verifyVariableNameRequest) {
-        Workspace workspace = Context.getCurrentWorkspace();
+        Workspace workspace = Context.getWorkspace();
         return this.ruleEngineVariableManager.lambdaQuery()
                 .eq(RuleEngineVariable::getWorkspaceId, workspace.getId())
                 .eq(RuleEngineVariable::getName, verifyVariableNameRequest.getName()).exists();
@@ -179,7 +179,7 @@ public class VariableServiceImpl implements VariableService {
         ListVariableRequest query = pageRequest.getQuery();
         List<PageRequest.OrderBy> orders = pageRequest.getOrders();
         PageBase page = pageRequest.getPage();
-        Workspace workspace = Context.getCurrentWorkspace();
+        Workspace workspace = Context.getWorkspace();
         QueryWrapper<RuleEngineVariable> wrapper = new QueryWrapper<>();
         wrapper.lambda().eq(RuleEngineVariable::getWorkspaceId, workspace.getId());
         PageUtils.defaultOrder(orders, wrapper);

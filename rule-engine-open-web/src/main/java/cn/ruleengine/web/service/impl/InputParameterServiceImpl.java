@@ -64,9 +64,9 @@ public class InputParameterServiceImpl implements InputParameterService {
         if (this.codeIsExists(verifyInputParameterCodeRequest)) {
             throw new ApiException("规则参数Code：{}已经存在", addConditionRequest.getCode());
         }
-        Workspace workspace = Context.getCurrentWorkspace();
+        Workspace workspace = Context.getWorkspace();
         RuleEngineInputParameter inputParameter = new RuleEngineInputParameter();
-        UserData userData = Context.getCurrentUser();
+        UserData userData = Context.getUser();
         inputParameter.setCreateUserId(userData.getId());
         inputParameter.setCreateUserName(userData.getUsername());
         inputParameter.setName(addConditionRequest.getName());
@@ -85,7 +85,7 @@ public class InputParameterServiceImpl implements InputParameterService {
      */
     @Override
     public Boolean codeIsExists(VerifyInputParameterCodeRequest verifyInputParameterCodeRequest) {
-        Workspace workspace = Context.getCurrentWorkspace();
+        Workspace workspace = Context.getWorkspace();
         return this.ruleEngineInputParameterManager.lambdaQuery()
                 .eq(RuleEngineInputParameter::getWorkspaceId, workspace.getId())
                 .eq(RuleEngineInputParameter::getCode, verifyInputParameterCodeRequest.getCode())
@@ -103,7 +103,7 @@ public class InputParameterServiceImpl implements InputParameterService {
         ListInputParameterRequest query = pageRequest.getQuery();
         List<PageRequest.OrderBy> orders = pageRequest.getOrders();
         PageBase page = pageRequest.getPage();
-        Workspace workspace = Context.getCurrentWorkspace();
+        Workspace workspace = Context.getWorkspace();
         return PageUtils.page(ruleEngineInputParameterManager, page, () -> {
             QueryWrapper<RuleEngineInputParameter> wrapper = new QueryWrapper<>();
             PageUtils.defaultOrder(orders, wrapper);

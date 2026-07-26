@@ -56,8 +56,8 @@ public class ThreadPoolTaskExecutorBeanPostProcessor implements BeanPostProcesso
         @Override
         public Runnable decorate(@NonNull Runnable runnable) {
             Map<String, String> context = MDC.getCopyOfContextMap();
-            UserData userData = Context.getCurrentUser();
-            Workspace workspace = Context.getCurrentWorkspace();
+            UserData userData = Context.getUser();
+            Workspace workspace = Context.getWorkspace();
             Runnable finalRunnable = Objects.nonNull(delegate) ? delegate.decorate(runnable) : runnable;
             return () -> {
                 try {
@@ -65,10 +65,10 @@ public class ThreadPoolTaskExecutorBeanPostProcessor implements BeanPostProcesso
                         MDC.setContextMap(context);
                     }
                     if (userData != null) {
-                        Context.setCurrentUser(userData);
+                        Context.setUser(userData);
                     }
                     if (workspace != null) {
-                        Context.setCurrentWorkspace(workspace);
+                        Context.setWorkspace(workspace);
                     }
                     finalRunnable.run();
                 } finally {

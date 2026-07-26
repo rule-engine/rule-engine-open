@@ -66,7 +66,7 @@ public class SystemLogAspect {
         log.setCreateTime(new Date());
         log.setTag(systemLog.tag());
         //请求用户id and username
-        UserData userData = Context.getCurrentUser();
+        UserData userData = Context.getUser();
         if (userData != null) {
             log.setUserId(userData.getId());
             log.setUsername(userData.getUsername());

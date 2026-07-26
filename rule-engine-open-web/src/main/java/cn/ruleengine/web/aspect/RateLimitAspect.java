@@ -78,7 +78,7 @@ public class RateLimitAspect {
                 value = HttpServletUtils.getRequest().getRequestURI();
                 break;
             case USER:
-                UserData userData = Context.getCurrentUser();
+                UserData userData = Context.getUser();
                 if (userData == null) {
                     throw new RuntimeException("选择根据用户限流,但是并没有获取到用户登录信息!");
                 }

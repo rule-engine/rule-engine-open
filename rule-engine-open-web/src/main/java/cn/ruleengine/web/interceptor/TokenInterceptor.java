@@ -104,7 +104,7 @@ public class TokenInterceptor extends HandlerInterceptorAdapter {
             ResponseUtils.responseJson(BaseResult.err(ErrorCodeEnum.RULE99990402.getCode(), ErrorCodeEnum.RULE99990402.getMsg()));
             return false;
         }
-        Context.setCurrentUser(userData);
+        Context.setUser(userData);
         //更新过期时间
         bucket.expire(this.tokenKeepTime, TimeUnit.MILLISECONDS);
         log.debug("Token验证通过,User:{}", userData);

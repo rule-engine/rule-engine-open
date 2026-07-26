@@ -55,8 +55,8 @@ public class OperationRecordServiceImpl implements OperationRecordService {
     @Async
     @Override
     public void save(String description, Integer dataId, Integer dataType) {
-        UserData currentUser = Context.getCurrentUser();
-        Workspace currentWorkspace = Context.getCurrentWorkspace();
+        UserData currentUser = Context.getUser();
+        Workspace currentWorkspace = Context.getWorkspace();
         RuleEngineOperationRecord ruleEngineOperationRecord = new RuleEngineOperationRecord();
         ruleEngineOperationRecord.setOperationTime(new Date());
         ruleEngineOperationRecord.setUserId(currentUser.getId());
@@ -78,7 +78,7 @@ public class OperationRecordServiceImpl implements OperationRecordService {
     @Override
     public PageResult<OperationRecordResponse> operationRecord(PageRequest<OperationRecordRequest> recordRequestPageRequest) {
         PageBase page = recordRequestPageRequest.getPage();
-        Workspace currentWorkspace = Context.getCurrentWorkspace();
+        Workspace currentWorkspace = Context.getWorkspace();
         List<PageRequest.OrderBy> orders = recordRequestPageRequest.getOrders();
         OperationRecordRequest query = recordRequestPageRequest.getQuery();
         QueryWrapper<RuleEngineOperationRecord> queryWrapper = new QueryWrapper<>();

@@ -16,6 +16,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class MybatisPlusConfig {
 
+    /**
+     * 配置mybatis-plus插件
+     *
+     * @return MybatisPlusInterceptor
+     */
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor() {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();

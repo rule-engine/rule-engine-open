@@ -256,7 +256,7 @@ public class UserServiceImpl implements UserService {
      */
     @Override
     public UserResponse getUserInfo() {
-        UserData userData = Context.getCurrentUser();
+        UserData userData = Context.getUser();
         return OrikaBeanMapper.map(userData, UserResponse.class);
     }
 
@@ -287,7 +287,7 @@ public class UserServiceImpl implements UserService {
      */
     @Override
     public Boolean updateUserInfo(UpdateUserInfoRequest userInfoRequest) {
-        UserData currentUser = Context.getCurrentUser();
+        UserData currentUser = Context.getUser();
         // 如果不是管理员 或者不是修改的自己的用户信息，都是没权限的
         if (!currentUser.getIsAdmin() && !currentUser.getId().equals(userInfoRequest.getId())) {
             throw new ValidationException("无权限修改!");
