@@ -5,14 +5,23 @@
 
 ### 业务逻辑实现不再依赖于代码开发，可零代码实现复杂业务逻辑。
 
-### 我正在参加 Gitee 2025 最受欢迎的开源软件投票活动，快来给我投票吧！https://gitee.com/activity/2025opensource?ident=IBB9GM
-
 ### 仅对当前项目中普通规则、参数、变量、函数开源，任何单位或个人不得对本软件商业版（体验环境）进行抄袭、复制、修改、分发、逆向工程、商业用途等任何形式的非法使用。违者将面临人民币 20 万元的法定罚款及可能的法律追责。举报侵权行为可获得实际罚款金额 40% 的现金奖励。
-
-### 最新产品（ https://gitee.com/shaiwz/data-platform-open ）：大数据集成平台可视化拖拽式大数据集成平台后端、包含数据流、数据源、数据对齐、查询模板、完善的监控等。
 
 前端代码地址：https://gitee.com/aizuda/rule-engine-front-open  
 项目展示地址：http://ruleengine.cn/
+
+# 最新产品
+
+## [拖拽式大数据平台: https://gitee.com/shaiwz/data-platform-open](https://gitee.com/shaiwz/data-platform-open)
+
+大数据集成平台可视化拖拽式大数据集成平台后端、包含数据流、数据源、数据对齐、查询模板、完善的监控等。
+
+## [拖拽式规则平台: https://ruleplatform.com](https://ruleplatform.com)
+
+可视化拖拽式规则平台，支持流程规则、判断规则、评分规则及智能决策，提供参数配置、函数扩展、规则复用、模拟运行、版本管理与执行监控，零代码构建复杂业务逻辑。
+
+[企业级可视化、拖拽式业务规则与决策平台](https://mp.weixin.qq.com/s/Y2j4KUvB03cOix3QCHYWLw)  
+[可视化、拖拽式规则引擎与 Jev 强强联合](https://mp.weixin.qq.com/s/jI0NSEQ2P6mDKZ3bSwixkA)
 
 ### 毕业认证
 
