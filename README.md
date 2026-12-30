@@ -32,7 +32,7 @@
 - QQ：761945125
 - Email：761945125@qq.com
 
-### 关于提出Bug奖励
+### 问题反馈
 
 如果项目在使用过程中，发现项目缺陷或者漏洞等问题，可以在以下地址中提出问题反馈：  
 Gitee：https://gitee.com/aizuda/rule-engine-open/issues  
